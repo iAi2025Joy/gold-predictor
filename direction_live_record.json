@@ -1,57 +1,39 @@
 {
- "updated_at": "2026-12-04T22:32:16+00:00",
+ "updated_at": "2026-12-04T22:42:16+00:00",
  "window": "last 1000 scored 10-minute calls",
  "how_to_read": "Each call is Up or Down for the next 10 minutes, scored against the real price 10 minutes later. 50% is a coin flip. Unchanged prices and market-closed periods are not counted.",
  "assets": {
   "bitcoin": {
-   "n_scored": 2,
-   "n_correct": 2,
+   "n_scored": 3,
+   "n_correct": 3,
    "pending": 1,
    "accuracy": 1.0,
-   "ci95_low": 0.3424,
+   "ci95_low": 0.4385,
    "ci95_high": 1.0,
-   "p_vs_coin_flip": 0.5,
+   "p_vs_coin_flip": 0.25,
    "share_of_calls_up": 0.0,
    "share_of_outcomes_up": 0.0,
    "first_call": "2026-12-04T22:12:17+00:00",
-   "last_call": "2026-12-04T22:22:16+00:00",
+   "last_call": "2026-12-04T22:32:16+00:00",
    "baseline_majority_accuracy": 1.0,
-   "statement": "Live direction record: 100% of the last 2 ten-minute up/down calls were right (a coin flip is 50%; simply always guessing the more common direction would have scored 100%; with this many calls, normal luck is about +/-33 points). Rule check: 5 simple rules are being tested side by side; at least 300 calls are needed before any can be judged.",
+   "statement": "Live direction record: 100% of the last 3 ten-minute up/down calls were right (a coin flip is 50%; simply always guessing the more common direction would have scored 100%; with this many calls, normal luck is about +/-28 points). Rule check: 5 simple rules are being tested side by side; at least 300 calls are needed before any can be judged.",
    "learning": {
     "champion": null,
     "rules_tested": 5,
     "leaderboard": [
      {
       "rule": "analog",
-      "n": 2,
+      "n": 3,
       "accuracy": 1.0,
       "recent_third_accuracy": 1.0,
-      "p_vs_coin_flip": 0.5,
+      "p_vs_coin_flip": 0.25,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "momentum_15m",
-      "n": 2,
-      "accuracy": 0.5,
-      "recent_third_accuracy": 1.0,
-      "p_vs_coin_flip": 1.0,
-      "p_vs_baseline_corrected": 1.0,
-      "validated": false
-     },
-     {
-      "rule": "reversal_15m",
-      "n": 2,
-      "accuracy": 0.5,
-      "recent_third_accuracy": 0.0,
-      "p_vs_coin_flip": 1.0,
-      "p_vs_baseline_corrected": 1.0,
-      "validated": false
-     },
-     {
-      "rule": "momentum_60m",
-      "n": 2,
-      "accuracy": 0.5,
+      "n": 3,
+      "accuracy": 0.6667,
       "recent_third_accuracy": 1.0,
       "p_vs_coin_flip": 1.0,
       "p_vs_baseline_corrected": 1.0,
@@ -59,8 +41,26 @@
      },
      {
       "rule": "reversal_60m",
-      "n": 2,
-      "accuracy": 0.5,
+      "n": 3,
+      "accuracy": 0.6667,
+      "recent_third_accuracy": 1.0,
+      "p_vs_coin_flip": 1.0,
+      "p_vs_baseline_corrected": 1.0,
+      "validated": false
+     },
+     {
+      "rule": "reversal_15m",
+      "n": 3,
+      "accuracy": 0.3333,
+      "recent_third_accuracy": 0.0,
+      "p_vs_coin_flip": 1.0,
+      "p_vs_baseline_corrected": 1.0,
+      "validated": false
+     },
+     {
+      "rule": "momentum_60m",
+      "n": 3,
+      "accuracy": 0.3333,
       "recent_third_accuracy": 0.0,
       "p_vs_coin_flip": 1.0,
       "p_vs_baseline_corrected": 1.0,
@@ -71,15 +71,20 @@
    },
    "horizons": {
     "20min": {
-     "n_scored": 1,
-     "n_correct": 1,
+     "n_scored": 2,
+     "n_correct": 2,
      "accuracy": 1.0,
      "independent_calls": 1,
      "baseline_majority_accuracy": 1.0,
      "luck_margin_points": 98.0
     },
     "30min": {
-     "n_scored": 0
+     "n_scored": 1,
+     "n_correct": 1,
+     "accuracy": 1.0,
+     "independent_calls": 1,
+     "baseline_majority_accuracy": 1.0,
+     "luck_margin_points": 98.0
     },
     "60min": {
      "n_scored": 0
@@ -89,7 +94,7 @@
   "gold": {
    "n_scored": 1000,
    "n_correct": 491,
-   "pending": 5,
+   "pending": 6,
    "accuracy": 0.491,
    "ci95_low": 0.4601,
    "ci95_high": 0.522,
@@ -209,7 +214,7 @@
   "oil": {
    "n_scored": 1000,
    "n_correct": 505,
-   "pending": 5,
+   "pending": 6,
    "accuracy": 0.505,
    "ci95_low": 0.4741,
    "ci95_high": 0.5359,
