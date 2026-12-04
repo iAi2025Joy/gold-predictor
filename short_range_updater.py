@@ -1,6 +1,6 @@
 """
 short_range_updater.py -- calibrated 70% price ranges for the next 10 / 20 / 30 / 60 minutes
-for gold (GC=F) and oil (CL=F), with every range scored live against the real price.
+for gold (GC=F), oil (CL=F) and Bitcoin (BTC-USD, trades 24/7), with every range scored live against the real price.
 
 WHY RANGES, NOT DIRECTION: strict walk-forward studies (research_walkforward.py,
 research_intraday.py) found no reliable directional edge at any horizon. A price RANGE
@@ -27,17 +27,17 @@ warnings.filterwarnings("ignore")
 
 LATEST_FILE = "short_range_latest.json"
 TRACK_FILE = "short_range_track_record.json"
-ASSETS = {"gold": "GC=F", "oil": "CL=F"}
+ASSETS = {"gold": "GC=F", "oil": "CL=F", "bitcoin": "BTC-USD"}
 HORIZONS_MIN = [10, 20, 30, 60]
 BAR_MIN = 5
 TARGET = 0.70
 TARGET90 = 0.90
-NOMINAL90 = {"gold": 0.90, "oil": 0.92}     # oil calibrated slightly higher, same reason as the 70% band
+NOMINAL90 = {"gold": 0.90, "oil": 0.92, "bitcoin": 0.92}     # oil calibrated slightly higher, same reason as the 70% band
 # nominal coverage actually requested from the quantiles (oil measured ~2-4 pts under target)
-NOMINAL = {"gold": 0.70, "oil": 0.72}
-SESSION_AWARE = {"gold": False, "oil": True}
+NOMINAL = {"gold": 0.70, "oil": 0.72, "bitcoin": 0.72}
+SESSION_AWARE = {"gold": False, "oil": True, "bitcoin": True}
 VOL_BARS, CAL_POINTS, MIN_Z = 36, 600, 150
-MAX_TRACK = 3200
+MAX_TRACK = 4800
 LIVE_WINDOW = 300
 
 
@@ -283,7 +283,7 @@ def run_once(price_by_asset, track, now, cal=None):
            "method_note": ("Calibrated price ranges, NOT direction forecasts: direction cannot be predicted better than chance "
                            "(strict walk-forward studies). Each range says where the price is likely to be at the horizon; "
                            "live_coverage is how often real prices actually landed inside these ranges."),
-           "data_note": "Based on Yahoo Finance futures 5-minute bars (GC=F, CL=F), which can be delayed several minutes; "
+           "data_note": "Based on Yahoo Finance futures 5-minute bars (GC=F, CL=F, BTC-USD), which can be delayed several minutes; "
                         "because the newest price is already several minutes old, each range covers the delay PLUS the horizon "
                         "(see spans_minutes_of_movement) so that it is honest about 'minutes from now'."}
     events = load_events(now)
