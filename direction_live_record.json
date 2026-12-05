@@ -1,77 +1,77 @@
 {
- "updated_at": "2026-12-05T20:53:14+00:00",
+ "updated_at": "2026-12-05T21:05:36+00:00",
  "window": "last 1000 scored 10-minute calls",
  "how_to_read": "Each call is Up or Down for the next 10 minutes, scored against the real price 10 minutes later. 50% is a coin flip. Unchanged prices and market-closed periods are not counted.",
  "assets": {
   "bitcoin": {
-   "n_scored": 142,
-   "n_correct": 81,
+   "n_scored": 144,
+   "n_correct": 82,
    "pending": 1,
-   "accuracy": 0.5704,
-   "ci95_low": 0.4882,
-   "ci95_high": 0.6489,
-   "p_vs_coin_flip": 0.1105,
+   "accuracy": 0.5694,
+   "ci95_low": 0.4878,
+   "ci95_high": 0.6475,
+   "p_vs_coin_flip": 0.113,
    "share_of_calls_up": 0.0,
-   "share_of_outcomes_up": 0.43,
+   "share_of_outcomes_up": 0.431,
    "first_call": "2026-12-04T22:12:17+00:00",
-   "last_call": "2026-12-05T20:43:14+00:00",
-   "baseline_majority_accuracy": 0.57,
-   "statement": "Live direction record: 57% of the last 142 ten-minute up/down calls were right (a coin flip is 50%; simply always guessing the more common direction would have scored 57%; with this many calls, normal luck is about +/-8 points). Rule check: 6 simple rules are being tested side by side; at least 300 calls are needed before any can be judged.",
+   "last_call": "2026-12-05T20:55:36+00:00",
+   "baseline_majority_accuracy": 0.569,
+   "statement": "Live direction record: 57% of the last 144 ten-minute up/down calls were right (a coin flip is 50%; simply always guessing the more common direction would have scored 57%; with this many calls, normal luck is about +/-8 points). Rule check: 6 simple rules are being tested side by side; at least 300 calls are needed before any can be judged.",
    "learning": {
     "champion": null,
     "rules_tested": 6,
     "leaderboard": [
      {
       "rule": "analog",
-      "n": 142,
-      "accuracy": 0.5704,
-      "recent_third_accuracy": 0.5319,
-      "p_vs_coin_flip": 0.1105,
+      "n": 144,
+      "accuracy": 0.5694,
+      "recent_third_accuracy": 0.5417,
+      "p_vs_coin_flip": 0.113,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "follow_recent_outcomes",
-      "n": 106,
-      "accuracy": 0.5472,
-      "recent_third_accuracy": 0.5714,
-      "p_vs_coin_flip": 0.3821,
+      "n": 108,
+      "accuracy": 0.5463,
+      "recent_third_accuracy": 0.5556,
+      "p_vs_coin_flip": 0.3866,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "reversal_60m",
-      "n": 142,
-      "accuracy": 0.5352,
-      "recent_third_accuracy": 0.5106,
-      "p_vs_coin_flip": 0.4502,
+      "n": 144,
+      "accuracy": 0.5347,
+      "recent_third_accuracy": 0.5,
+      "p_vs_coin_flip": 0.4534,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "momentum_15m",
-      "n": 142,
-      "accuracy": 0.5282,
-      "recent_third_accuracy": 0.5957,
-      "p_vs_coin_flip": 0.5571,
+      "n": 144,
+      "accuracy": 0.5278,
+      "recent_third_accuracy": 0.6042,
+      "p_vs_coin_flip": 0.5598,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "reversal_15m",
-      "n": 142,
-      "accuracy": 0.4718,
-      "recent_third_accuracy": 0.4043,
-      "p_vs_coin_flip": 0.5571,
+      "n": 144,
+      "accuracy": 0.4722,
+      "recent_third_accuracy": 0.3958,
+      "p_vs_coin_flip": 0.5598,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      },
      {
       "rule": "momentum_60m",
-      "n": 142,
-      "accuracy": 0.4648,
-      "recent_third_accuracy": 0.4894,
-      "p_vs_coin_flip": 0.4502,
+      "n": 144,
+      "accuracy": 0.4653,
+      "recent_third_accuracy": 0.5,
+      "p_vs_coin_flip": 0.4534,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
      }
@@ -80,27 +80,27 @@
    },
    "horizons": {
     "20min": {
-     "n_scored": 141,
-     "n_correct": 71,
-     "accuracy": 0.5035,
-     "independent_calls": 70,
-     "baseline_majority_accuracy": 0.504,
-     "luck_margin_points": 11.7
+     "n_scored": 142,
+     "n_correct": 72,
+     "accuracy": 0.507,
+     "independent_calls": 71,
+     "baseline_majority_accuracy": 0.507,
+     "luck_margin_points": 11.6
     },
     "30min": {
-     "n_scored": 140,
-     "n_correct": 77,
-     "accuracy": 0.55,
+     "n_scored": 141,
+     "n_correct": 78,
+     "accuracy": 0.5532,
      "independent_calls": 47,
-     "baseline_majority_accuracy": 0.55,
+     "baseline_majority_accuracy": 0.553,
      "luck_margin_points": 14.3
     },
     "60min": {
-     "n_scored": 137,
+     "n_scored": 138,
      "n_correct": 80,
-     "accuracy": 0.5839,
+     "accuracy": 0.5797,
      "independent_calls": 23,
-     "baseline_majority_accuracy": 0.584,
+     "baseline_majority_accuracy": 0.58,
      "luck_margin_points": 20.4
     }
    }
