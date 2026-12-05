@@ -63,7 +63,7 @@ def forecast(name, pipe, contexts):
         if name == "chronos-2":
             q, _ = pipe.predict_quantiles(b, prediction_length=MAXH, quantile_levels=QL)
         else:
-            q, _ = pipe.predict_quantiles(context=b, prediction_length=MAXH, quantile_levels=QL)
+            q, _ = pipe.predict_quantiles(b, prediction_length=MAXH, quantile_levels=QL)
         for j in range(len(b)):
             res.append(np.asarray(q[j], dtype=float).reshape(-1, MAXH, len(QL))[0])
     return np.array(res)
@@ -118,7 +118,15 @@ def evaluate(close, model_fn, tag):
         b90 = float(np.mean(np.abs(act) <= Z90 * sd))
         w70 = float(np.mean(hi70 - lo70) / np.mean(2 * Z70 * sd))
         w90 = float(np.mean(hi90 - lo90) / np.mean(2 * Z90 * sd))
-        res[str(m)] = {"n": n, "direction_acc": round(hits / n, 4) if n else None, "majority_baseline": round(base_hits / n, 4) if n else None,
+        # fair comparison: scale each method's band by ONE constant so it hits exactly 70% / 90% coverage, then compare widths
+        def eq_ratio(lo, hi, target):
+            c = (lo + hi) / 2
+            hw = np.maximum((hi - lo) / 2, 1e-12)
+            km = np.quantile(np.abs(act - c) / hw, target)
+            ke = np.quantile(np.abs(act) / np.maximum(sd, 1e-12), target)
+            return float(np.mean(km * hw) / np.mean(ke * sd))
+        eq70, eq90 = eq_ratio(lo70, hi70, 0.70), eq_ratio(lo90, hi90, 0.90)
+        res[str(m)] = {"eqcov_width_ratio70": round(eq70, 3), "eqcov_width_ratio90": round(eq90, 3), "n": n, "direction_acc": round(hits / n, 4) if n else None, "majority_baseline": round(base_hits / n, 4) if n else None,
                        "p_vs_coin": round(p, 4), "model_cov70": round(cov70, 3), "ewma_cov70": round(b70, 3), "width_ratio70": round(w70, 3),
                        "model_cov90": round(cov90, 3), "ewma_cov90": round(b90, 3), "width_ratio90": round(w90, 3)}
     return res
@@ -169,7 +177,7 @@ def run_real():
                 continue
             for m, r in byh.items():
                 flag = "PASS" if r["p_vs_coin"] < report["bonferroni_alpha"] and r["direction_acc"] > max(0.5, r["majority_baseline"]) else "no"
-                print(f"{name:20s} {a:8s} {m:>3s}min n={r['n']:4d} dir={r['direction_acc']:.3f} base={r['majority_baseline']:.3f} p={r['p_vs_coin']:.3f} {flag} | cov70 {r['model_cov70']:.2f} vs ewma {r['ewma_cov70']:.2f} width x{r['width_ratio70']:.2f} | cov90 {r['model_cov90']:.2f} vs {r['ewma_cov90']:.2f} width x{r['width_ratio90']:.2f}")
+                print(f"{name:20s} {a:8s} {m:>3s}min n={r['n']:4d} dir={r['direction_acc']:.3f} base={r['majority_baseline']:.3f} p={r['p_vs_coin']:.3f} {flag} | cov70 {r['model_cov70']:.2f} vs ewma {r['ewma_cov70']:.2f} width x{r['width_ratio70']:.2f} | cov90 {r['model_cov90']:.2f} vs {r['ewma_cov90']:.2f} width x{r['width_ratio90']:.2f} | AT EQUAL COVERAGE width vs EWMA: 70% x{r['eqcov_width_ratio70']:.2f}, 90% x{r['eqcov_width_ratio90']:.2f}")
 
 
 def selftest():
