@@ -5,7 +5,7 @@ name: Update News Sentiment
 # NEWS_SENTIMENT became a premium-only endpoint. Every 6 hours = 4 runs/day.
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '41 */3 * * *'   # every 3 hours at an odd minute (top-of-hour runs were being dropped)
   workflow_dispatch: {}
 
 permissions:

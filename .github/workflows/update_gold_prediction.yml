@@ -10,7 +10,8 @@ name: Update Gold Prediction
 # a next-day-style prediction anyway.
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '11 * * * *'
+    - cron: '41 * * * *'   # odd minutes: GitHub delays or drops jobs at the top of the hour
   workflow_dispatch: {}
 
 permissions:

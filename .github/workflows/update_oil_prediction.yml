@@ -9,7 +9,7 @@ name: Update Oil Prediction
 # budget (currently ~4-5/day used), leaving comfortable headroom.
 on:
   schedule:
-    - cron: '0 6 * * *'   # once daily, 06:00 UTC -- after most exchanges have a settled prior-day close
+    - cron: '23 6,12,18 * * *'   # 3x daily at odd minutes (GitHub drops top-of-hour jobs; data itself is daily)
   workflow_dispatch: {}
 
 permissions:
