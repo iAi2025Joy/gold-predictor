@@ -1,18 +1,18 @@
 {
   "prediction": "down",
-  "prediction_probability_up": 0.1246798249729289,
-  "confidence_note": "This model (logistic regression, chosen because it scored best on real held-out test data) had backtested accuracy (88.5%) that was not statistically distinguishable from simply always predicting the majority class (88.5%) -- McNemar's test. Treat this prediction as having no reliable edge beyond the obvious baseline.",
+  "prediction_probability_up": 0.04156301811316314,
+  "confidence_note": "This model (logistic regression, chosen because it scored best on real held-out test data) had backtested accuracy (84.6%) that was not statistically distinguishable from simply always predicting the majority class (84.6%) -- McNemar's test. Treat this prediction as having no reliable edge beyond the obvious baseline.",
   "model_type_used": "logistic_regression",
-  "current_dxy": 125.1602,
-  "predicted_dxy": 125.31963830367596,
+  "current_dxy": 125.8799,
+  "predicted_dxy": 125.87475170353368,
   "price_model_type_used": "linear_regression",
-  "price_direction_vs_current": "higher",
-  "direction_price_agreement": false,
+  "price_direction_vs_current": "lower",
+  "direction_price_agreement": true,
   "price_confidence_note": "This forecast (linear regression) had error that was NOT statistically better than simply assuming the index stays the same (Wilcoxon signed-rank test).",
   "is_price_prediction_significant": false,
   "model_accuracy_vs_baseline": {
-    "model": 0.8846153846153846,
-    "baseline": 0.8846153846153846
+    "model": 0.8461538461538461,
+    "baseline": 0.8461538461538461
   },
   "is_statistically_significant": false,
   "current_fed_funds_rate_lower_pct": 4.0,
@@ -45,9 +45,9 @@
     "methodology_note": "This is an APPROXIMATION using the 2-Year Treasury yield vs. the current Fed funds midpoint -- a real, legitimate technique, but a rough directional signal over a ~2-year horizon, NOT precise per-meeting market-implied probability (which would require a paid data source like CME FedWatch that this system does not have access to). Never present this as if it were exact market odds -- frame it as 'bond market pricing broadly suggests', not as a specific probability."
   },
   "fed_rate_outlook_note": "fed_rate_outlook contains the Fed's OWN published median rate projections (the 'dot plot' from their Summary of Economic Projections), NOT market-implied probability. market_rate_expectation_proxy is a SEPARATE, rough approximation of market pricing using 2yr Treasury yields -- see its own methodology_note field. Always attribute each correctly.",
-  "latest_macro_news_sentiment_score": -0.2153111750938883,
+  "latest_macro_news_sentiment_score": -0.18111472055414313,
   "news_sentiment_note": "This reuses the same macro/Fed-relevant news sentiment score computed for the gold model, not a DXY-exclusive filter.",
-  "latest_real_yield_10y_pct": 2.86,
+  "latest_real_yield_10y_pct": 2.84,
   "latest_vix": 17.39,
   "next_economic_event_name": null,
   "hours_until_next_economic_event": null,
@@ -56,12 +56,12 @@
   "recency_weighting_half_life_days": 30,
   "data_source_note": "Tracks DTWEXBGS (FRED's Trade-Weighted Broad Dollar Index), a free, reputable dollar-strength benchmark -- not the identical series to the licensed ICE 'DXY' futures ticker some platforms show, though the two move very closely together.",
   "historical_data_start_date": "2026-07-28",
-  "historical_data_end_date": "2026-12-21",
-  "updated_at": "2026-12-21T16:19:45.785310+00:00",
-  "data_points_used": 147,
+  "historical_data_end_date": "2026-12-22",
+  "updated_at": "2026-12-22T01:02:41.429620+00:00",
+  "data_points_used": 148,
   "rolling_predictions_tracked": 100,
-  "rolling_direction_accuracy": 0.93,
-  "rolling_price_mae": 0.2576541135706799,
+  "rolling_direction_accuracy": 0.92,
+  "rolling_price_mae": 0.26267289957701123,
   "rolling_accuracy_is_significant": true,
-  "rolling_accuracy_note": "Over the last 100 resolved live predictions, correct 93 times (93.0%). Statistically distinguishable from a coin flip."
+  "rolling_accuracy_note": "Over the last 100 resolved live predictions, correct 92 times (92.0%). Statistically distinguishable from a coin flip."
 }
