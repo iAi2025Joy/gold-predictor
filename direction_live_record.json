@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T04:57:39+00:00",
+ "updated_at": "2027-01-01T05:07:39+00:00",
  "window": "last 1000 scored 10-minute calls",
  "how_to_read": "Each call is Up or Down for the next 10 minutes, scored against the real price 10 minutes later. 50% is a coin flip. Unchanged prices and market-closed periods are not counted.",
  "assets": {
@@ -13,8 +13,8 @@
    "p_vs_coin_flip": 0.548,
    "share_of_calls_up": 0.526,
    "share_of_outcomes_up": 0.494,
-   "first_call": "2026-12-25T13:07:50+00:00",
-   "last_call": "2027-01-01T04:47:39+00:00",
+   "first_call": "2026-12-25T13:17:50+00:00",
+   "last_call": "2027-01-01T04:57:39+00:00",
    "baseline_majority_accuracy": 0.506,
    "statement": "Live direction record: 51% of the last 1000 ten-minute up/down calls were right (a coin flip is 50%; simply always guessing the more common direction would have scored 51%; with this many calls, normal luck is about +/-3 points). Rule check: 'reversal_15m' has beaten both a coin flip and the always-guess-the-commoner baseline with statistical confidence over 1000 calls.",
    "learning": {
@@ -25,7 +25,7 @@
       "rule": "reversal_15m",
       "n": 1000,
       "accuracy": 0.546,
-      "recent_third_accuracy": 0.5375,
+      "recent_third_accuracy": 0.5345,
       "p_vs_coin_flip": 0.004,
       "p_vs_baseline_corrected": 0.0497,
       "validated": true
@@ -70,7 +70,7 @@
       "rule": "momentum_15m",
       "n": 1000,
       "accuracy": 0.454,
-      "recent_third_accuracy": 0.4625,
+      "recent_third_accuracy": 0.4655,
       "p_vs_coin_flip": 0.004,
       "p_vs_baseline_corrected": 1.0,
       "validated": false
@@ -81,16 +81,16 @@
    "horizons": {
     "20min": {
      "n_scored": 1000,
-     "n_correct": 488,
-     "accuracy": 0.488,
+     "n_correct": 489,
+     "accuracy": 0.489,
      "independent_calls": 500,
      "baseline_majority_accuracy": 0.503,
      "luck_margin_points": 4.4
     },
     "30min": {
      "n_scored": 1000,
-     "n_correct": 456,
-     "accuracy": 0.456,
+     "n_correct": 457,
+     "accuracy": 0.457,
      "independent_calls": 333,
      "baseline_majority_accuracy": 0.505,
      "luck_margin_points": 5.4
